@@ -10,9 +10,15 @@ import Foundation
 
 class NotesViewModel {
     var notes: [Note] = []
+    private let storage = NotesStorage()
     
     init() {
+        loadNotes()
+    }
+    
+    var filterNotes: [Note] {
         
+        return notes
     }
     
     func add(title: String, content: String) {
@@ -29,6 +35,12 @@ class NotesViewModel {
             notes[index].isPinned.toggle()
         }
     }
+    
+    func saveNotes() {
+        storage.save(notes)
+    }
+    
+    func loadNotes() {
+        notes = storage.load()
+    }
 }
-
-
